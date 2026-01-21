@@ -1,0 +1,104 @@
+{\rtf1\ansi\ansicpg1252\cocoartf2513
+\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\froman\fcharset0 Times-Roman;\f1\froman\fcharset0 Times-BoldItalic;}
+{\colortbl;\red255\green255\blue255;\red0\green0\blue0;}
+{\*\expandedcolortbl;;\cssrgb\c0\c0\c0;}
+\paperw11900\paperh16840\margl1440\margr1440\vieww11300\viewh12320\viewkind0
+\deftab720
+\pard\pardeftab720\sa240\partightenfactor0
+
+\f0\fs26\fsmilli13333 \cf2 \expnd0\expndtw0\kerning0
+\
+T\uc0\u7841 o OU\
+\pard\pardeftab720\partightenfactor0
+
+\fs24 \cf2 # T\uc0\u7841 o OU ch\'ednh KHOA_CNTT \
+
+\f1\i\b New-ADOrganizationalUnit -Name "KHOA_CNTT" -Path "DC=labtdtu,DC=com"\
+
+\f0\i0\b0 # T\uc0\u7841 o OU con Leader, Qualification, v\'e0 Office \
+New-ADOrganizationalUnit -Name "Leader" -Path "OU=KHOA_CNTT,DC=labtdtu,DC=com" \
+New-ADOrganizationalUnit -Name "Qualification" -Path "OU=KHOA_CNTT,DC=labtdtu,DC=com" \
+New-ADOrganizationalUnit -Name "Office" -Path "OU=KHOA_CNTT,DC=labtdtu,DC=com"
+\fs26\fsmilli13333 \
+\pard\pardeftab720\sa240\partightenfactor0
+\cf2 \
+# T\uc0\u7841 o nh\'f3m MangMayTinh\
+New-ADGroup -Name "MangMayTinh" -GroupScope Global -GroupCategory Security -Path "OU=Qualification,OU=KHOA_CNTT,DC=labtdtu,DC=com"\
+\
+# T\uc0\u7841 o nh\'f3m KHMayTinh\
+New-ADGroup -Name "KHMayTinh" -GroupScope Global -GroupCategory Security -Path "OU=Qualification,OU=KHOA_CNTT,DC=labtdtu,DC=com"\
+\
+# T\uc0\u7841 o nh\'f3m CNPhanMem\
+New-ADGroup -Name "CNPhanMem" -GroupScope Global -GroupCategory Security -Path "OU=Qualification,OU=KHOA_CNTT,DC=labtdtu,DC=com"\
+
+\fs24 \
+# T\uc0\u7841 o ng\u432 \u7901 i d\'f9ng v\'e0 th\'eam v\'e0o nh\'f3m MangMayTinh\
+New-ADUser -Name "Tr\uc0\u432 \u417 ng \u272 \'ecnh T\'fa" -GivenName "\u272 \'ecnh T\'fa" -Surname "Tr\u432 \u417 ng" -SamAccountName "tutd" -UserPrincipalName "tutd@labtdtu.com" -Path "OU=Qualification,OU=KHOA_CNTT,DC=labtdtu,DC=com" -AccountPassword (ConvertTo-SecureString "123456@A" -AsPlainText -Force) -Enabled $true\
+New-ADUser -Name "Tr\uc0\u7847 n Trung T\'edn" -GivenName "Trung T\'edn" -Surname "Tr\u7847 n" -SamAccountName "tintt" -UserPrincipalName "tintt@labtdtu.com" -Path "OU=Qualification,OU=KHOA_CNTT,DC=labtdtu,DC=com" -AccountPassword (ConvertTo-SecureString "123456@A" -AsPlainText -Force) -Enabled $true\
+New-ADUser -Name "B\'f9i Quy Anh" -GivenName "Quy Anh" -Surname "B\'f9i" -SamAccountName "anhbq" -UserPrincipalName "anhbq@labtdtu.com" -Path "OU=Qualification,OU=KHOA_CNTT,DC=labtdtu,DC=com" -AccountPassword (ConvertTo-SecureString "123456@A" -AsPlainText -Force) -Enabled $true\
+New-ADUser -Name "L\'ea Vi\uc0\u7871 t Thanh" -GivenName "Vi\u7871 t Thanh" -Surname "L\'ea" -SamAccountName "thanhlv" -UserPrincipalName "thanhlv@labtdtu.com" -Path "OU=Qualification,OU=KHOA_CNTT,DC=labtdtu,DC=com" -AccountPassword (ConvertTo-SecureString "123456@A" -AsPlainText -Force) -Enabled $true\
+New-ADUser -Name "Ph\'f9 Tr\uc0\u7847 n T\'edn" -GivenName "Tr\u7847 n T\'edn" -Surname "Ph\'f9" -SamAccountName "tinpt" -UserPrincipalName "tinpt@labtdtu.com" -Path "OU=Qualification,OU=KHOA_CNTT,DC=labtdtu,DC=com" -AccountPassword (ConvertTo-SecureString "123456@A" -AsPlainText -Force) -Enabled $true\
+New-ADUser -Name "Tr\uc0\u7847 n Thanh Nam" -GivenName "Thanh Nam" -Surname "Tr\u7847 n" -SamAccountName "namtt" -UserPrincipalName "namtt@labtdtu.com" -Path "OU=Qualification,OU=KHOA_CNTT,DC=labtdtu,DC=com" -AccountPassword (ConvertTo-SecureString "123456@A" -AsPlainText -Force) -Enabled $true\
+\
+# Th\'eam user v\'e0o nh\'f3m MangMayTinh\
+Add-ADGroupMember -Identity "MangMayTinh" -Members "tutd", "tintt", "anhbq", "thanhlv", "tinpt", "namtt"\
+\
+# T\uc0\u7841 o ng\u432 \u7901 i d\'f9ng v\'e0 th\'eam v\'e0o nh\'f3m KHMayTinh\
+New-ADUser -Name "L\'ea Anh C\uc0\u432 \u7901 ng" -GivenName "Anh C\u432 \u7901 ng" -Surname "L\'ea" -SamAccountName "cuongla" -UserPrincipalName "cuongla@labtdtu.com" -Path "OU=Qualification,OU=KHOA_CNTT,DC=labtdtu,DC=com" -AccountPassword (ConvertTo-SecureString "123456@A" -AsPlainText -Force) -Enabled $true\
+New-ADUser -Name "Ph\uc0\u7841 m V\u259 n Huy" -GivenName "V\u259 n Huy" -Surname "Ph\u7841 m" -SamAccountName "huypv" -UserPrincipalName "huypv@labtdtu.com" -Path "OU=Qualification,OU=KHOA_CNTT,DC=labtdtu,DC=com" -AccountPassword (ConvertTo-SecureString "123456@A" -AsPlainText -Force) -Enabled $true\
+New-ADUser -Name "Tr\uc0\u7883 nh H\'f9ng C\u432 \u7901 ng" -GivenName "H\'f9ng C\u432 \u7901 ng" -Surname "Tr\u7883 nh" -SamAccountName "cuongth" -UserPrincipalName "cuongth@labtdtu.com" -Path "OU=Qualification,OU=KHOA_CNTT,DC=labtdtu,DC=com" -AccountPassword (ConvertTo-SecureString "123456@A" -AsPlainText -Force) -Enabled $true\
+New-ADUser -Name "Nguy\uc0\u7877 n Ch\'ed Thi\u7879 n" -GivenName "Ch\'ed Thi\u7879 n" -Surname "Nguy\u7877 n" -SamAccountName "thiennc" -UserPrincipalName "thiennc@labtdtu.com" -Path "OU=Qualification,OU=KHOA_CNTT,DC=labtdtu,DC=com" -AccountPassword (ConvertTo-SecureString "123456@A" -AsPlainText -Force) -Enabled $true\
+New-ADUser -Name "V\'f5 Ho\'e0ng Anh" -GivenName "Ho\'e0ng Anh" -Surname "V\'f5" -SamAccountName "anhvh" -UserPrincipalName "anhvh@labtdtu.com" -Path "OU=Qualification,OU=KHOA_CNTT,DC=labtdtu,DC=com" -AccountPassword (ConvertTo-SecureString "123456@A" -AsPlainText -Force) -Enabled $true\
+New-ADUser -Name "Nguy\uc0\u7877 n Qu\u7889 c B\'ecnh" -GivenName "Qu\u7889 c B\'ecnh" -Surname "Nguy\u7877 n" -SamAccountName "binhnq" -UserPrincipalName "binhnq@labtdtu.com" -Path "OU=Qualification,OU=KHOA_CNTT,DC=labtdtu,DC=com" -AccountPassword (ConvertTo-SecureString "123456@A" -AsPlainText -Force) -Enabled $true\
+New-ADUser -Name "T.L\uc0\u432 \u417 ng Qu\u7889 c \u272 \u7841 i" -GivenName "L\u432 \u417 ng Qu\u7889 c \u272 \u7841 i" -Surname "T." -SamAccountName "dailq" -UserPrincipalName "dailq@labtdtu.com" -Path "OU=Qualification,OU=KHOA_CNTT,DC=labtdtu,DC=com" -AccountPassword (ConvertTo-SecureString "123456@A" -AsPlainText -Force) -Enabled $true\
+New-ADUser -Name "Nguy\uc0\u7877 n Th\'e0nh An" -GivenName "Th\'e0nh An" -Surname "Nguy\u7877 n" -SamAccountName "annt" -UserPrincipalName "annt@labtdtu.com" -Path "OU=Qualification,OU=KHOA_CNTT,DC=labtdtu,DC=com" -AccountPassword (ConvertTo-SecureString "123456@A" -AsPlainText -Force) -Enabled $true\
+\
+# Th\'eam user v\'e0o nh\'f3m KHMayTinh\
+Add-ADGroupMember -Identity "KHMayTinh" -Members "cuongla", "huypv", "cuongth", "thiennc", "anhvh", "binhnq", "dailq", "annt"\
+# T\uc0\u7841 o ng\u432 \u7901 i d\'f9ng v\'e0 th\'eam v\'e0o nh\'f3m CNPhanMem\
+New-ADUser -Name "T.Thanh Ph\uc0\u432 \u7899 c" -GivenName "Thanh Ph\u432 \u7899 c" -Surname "T." -SamAccountName "phuoctt" -UserPrincipalName "phuoctt@labtdtu.com" -Path "OU=Qualification,OU=KHOA_CNTT,DC=labtdtu,DC=com" -AccountPassword (ConvertTo-SecureString "123456@A" -AsPlainText -Force) -Enabled $true\
+New-ADUser -Name "Hu\uc0\u7923 nh Ng\u7885 c T\'fa" -GivenName "Ng\u7885 c T\'fa" -Surname "Hu\u7923 nh" -SamAccountName "tuhn" -UserPrincipalName "tuhn@labtdtu.com" -Path "OU=Qualification,OU=KHOA_CNTT,DC=labtdtu,DC=com" -AccountPassword (ConvertTo-SecureString "123456@A" -AsPlainText -Force) -Enabled $true\
+New-ADUser -Name "D\uc0\u432 \u417 ng H\u7919 u Ph\'fac" -GivenName "H\u7919 u Ph\'fac" -Surname "D\u432 \u417 ng" -SamAccountName "phucdh" -UserPrincipalName "phucdh@labtdtu.com" -Path "OU=Qualification,OU=KHOA_CNTT,DC=labtdtu,DC=com" -AccountPassword (ConvertTo-SecureString "123456@A" -AsPlainText -Force) -Enabled $true\
+New-ADUser -Name "Dung C\uc0\u7849 m Quang" -GivenName "C\u7849 m Quang" -Surname "Dung" -SamAccountName "quangdc" -UserPrincipalName "quangdc@labtdtu.com" -Path "OU=Qualification,OU=KHOA_CNTT,DC=labtdtu,DC=com" -AccountPassword (ConvertTo-SecureString "123456@A" -AsPlainText -Force) -Enabled $true\
+New-ADUser -Name "Ph\uc0\u7841 m T K\u7923  Trung" -GivenName "K\u7923  Trung" -Surname "Ph\u7841 m T" -SamAccountName "trungpkt" -UserPrincipalName "trungpkt@labtdtu.com" -Path "OU=Qualification,OU=KHOA_CNTT,DC=labtdtu,DC=com" -AccountPassword (ConvertTo-SecureString "123456@A" -AsPlainText -Force) -Enabled $true\
+New-ADUser -Name "Tr\uc0\u7883 nh Phi C\u432 \u7901 ng" -GivenName "Phi C\u432 \u7901 ng" -Surname "Tr\u7883 nh" -SamAccountName "cuongtp" -UserPrincipalName "cuongtp@labtdtu.com" -Path "OU=Qualification,OU=KHOA_CNTT,DC=labtdtu,DC=com" -AccountPassword (ConvertTo-SecureString "123456@A" -AsPlainText -Force) -Enabled $true\
+\
+# Th\'eam user v\'e0o nh\'f3m CNPhanMem\
+Add-ADGroupMember -Identity "CNPhanMem" -Members "phuoctt", "tuhn", "phucdh", "quangdc", "trungpkt", "cuongtp"\
+\
+# T\uc0\u7841 o ng\u432 \u7901 i d\'f9ng v\'e0 th\'eam v\'e0o nh\'f3m Officer\
+New-ADUser -Name "Cao Phi Ph\uc0\u7909 ng" -GivenName "Phi Ph\u7909 ng" -Surname "Cao" -SamAccountName "phungcp" -UserPrincipalName "phungcp@labtdtu.com" -Path "OU=Office,OU=KHOA_CNTT,DC=labtdtu,DC=com" -AccountPassword (ConvertTo-SecureString "123456@A" -AsPlainText -Force) -Enabled $true\
+New-ADUser -Name "T.T H\'e0 Giang" -GivenName "H\'e0 Giang" -Surname "T.T" -SamAccountName "gianghtt" -UserPrincipalName "gianghtt@labtdtu.com" -Path "OU=Office,OU=KHOA_CNTT,DC=labtdtu,DC=com" -AccountPassword (ConvertTo-SecureString "123456@A" -AsPlainText -Force) -Enabled $true\
+New-ADUser -Name "T.T Th\uc0\u7849 m Tuy\u7871 n" -GivenName "Th\u7849 m Tuy\u7871 n" -Surname "T.T" -SamAccountName "tuyenhtt" -UserPrincipalName "tuyenhtt@labtdtu.com" -Path "OU=Office,OU=KHOA_CNTT,DC=labtdtu,DC=com" -AccountPassword (ConvertTo-SecureString "123456@A" -AsPlainText -Force) -Enabled $true\
+\
+# T\uc0\u7841 o nh\'f3m Officer\
+New-ADGroup -Name "Officer" -GroupScope Global -Path "OU=Office,OU=KHOA_CNTT,DC=labtdtu,DC=com"\
+\
+# Th\'eam user v\'e0o nh\'f3m Officer\
+Add-ADGroupMember -Identity "Officer" -Members "phungcp", "gianghtt", "tuyenhtt"\
+\
+\
+
+\fs26\fsmilli13333 # \uc0\u7910 y quy\u7873 n cho Tr\u432 \u417 ng \u272 \'ecnh T\'fa \u273 \u7875  qu\u7843 n l\'fd MangMayTinh\
+dsacls "OU=Qualification,OU=KHOA_CNTT,DC=labtdtu,DC=com" /G "tutd:GA"\
+\
+# \uc0\u7910 y quy\u7873 n cho L\'ea Anh C\u432 \u7901 ng \u273 \u7875  qu\u7843 n l\'fd KHMayTinh\
+dsacls "OU=Qualification,OU=KHOA_CNTT,DC=labtdtu,DC=com" /G "cuongla:GA"\
+\
+# \uc0\u7910 y quy\u7873 n cho Tr\u7847 n Thanh Ph\u432 \u7899 c \u273 \u7875  qu\u7843 n l\'fd CNPhanMem\
+dsacls "OU=Qualification,OU=KHOA_CNTT,DC=labtdtu,DC=com" /G "phuoctt:GA"\
+\
+# \uc0\u7910 y quy\u7873 n cho Cao Phi Ph\u7909 ng \u273 \u7875  qu\u7843 n l\'fd Officer\
+dsacls "OU=Office,OU=KHOA_CNTT,DC=labtdtu,DC=com" /G "phungcp:GA"\
+\pard\pardeftab720\partightenfactor0
+
+\fs24 \cf2 \outl0\strokewidth0 \strokec2 # Ph\'e2n quy\uc0\u7873 n t\u432 \u417 ng t\u7921  cho nh\'f3m Leadership tr\'ean to\'e0n b\u7897  OU Add-ADPermission -Identity $OU -User $GroupLeadership -ExtendedRights $permissions\
+
+\fs26\fsmilli13333 \outl0\strokewidth0 \
+dsacls "OU=KHOA_CNTT,DC=labtdtu,DC=com" /G "Leadership:GA"\
+\
+\pard\pardeftab720\sa240\partightenfactor0
+\cf2 \
+
+\fs24 \
+}

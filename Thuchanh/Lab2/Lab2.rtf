@@ -1,0 +1,92 @@
+{\rtf1\ansi\ansicpg1252\cocoartf2513
+\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\fswiss\fcharset0 Helvetica;\f1\froman\fcharset0 Times-Roman;\f2\fmodern\fcharset0 Courier;
+\f3\fmodern\fcharset0 Courier-Bold;\f4\froman\fcharset0 Times-Bold;}
+{\colortbl;\red255\green255\blue255;\red0\green0\blue0;\red201\green199\blue8;\red19\green19\blue19;
+}
+{\*\expandedcolortbl;;\cssrgb\c0\c0\c0;\cssrgb\c82582\c80870\c0;\cssrgb\c9821\c9821\c9821;
+}
+{\*\listtable{\list\listtemplateid1\listhybrid{\listlevel\levelnfc23\levelnfcn23\leveljc0\leveljcn0\levelfollow0\levelstartat1\levelspace360\levelindent0{\*\levelmarker \{disc\}}{\leveltext\leveltemplateid1\'01\uc0\u8226 ;}{\levelnumbers;}\fi-360\li720\lin720 }{\listname ;}\listid1}}
+{\*\listoverridetable{\listoverride\listid1\listoverridecount0\ls1}}
+\paperw11900\paperh16840\margl1440\margr1440\vieww10800\viewh8400\viewkind0
+\pard\tx566\tx1133\tx1700\tx2267\tx2834\tx3401\tx3968\tx4535\tx5102\tx5669\tx6236\tx6803\pardirnatural\partightenfactor0
+
+\f0\fs24 \cf0 Sau khi \uc0\u273 \'e3 thay \u273 \u7893 i \u273 \u7883 a ch\u7881  IP , subnetmask , dns theo b\u7843 ng m\u7851 u b\u7857 ng c\'e1ch c\'e2u l\u7879 nh \u7903  lab1:\
+\
+\pard\tx566\tx1133\tx1700\tx2267\tx2834\tx3401\tx3968\tx4535\tx5102\tx5669\tx6236\tx6803\pardirnatural\partightenfactor0
+
+\fs28 \cf0 \
+Tr\'ean m\'e1y server ch\'ednh : FIT-DC-01\
+\
+\pard\pardeftab720\partightenfactor0
+
+\f1\fs24 \cf2 \expnd0\expndtw0\kerning0
+Tr\uc0\u432 \u7899 c ti\'ean, c\'e0i \u273 \u7863 t AD DS tr\'ean m\'e1y ch\u7911  m\'e0 b\u7841 n mu\u7889 n th\'eam v\'e0o domain hi\u7879 n c\'f3:\
+
+\f0\fs28 \cf3 Install-WindowsFeature -Name AD-Domain-Services -IncludeManagementTools\cf2 \
+\cf0 \kerning1\expnd0\expndtw0 \
+\
+\pard\pardeftab720\sa240\partightenfactor0
+
+\f1\fs24 \cf2 \expnd0\expndtw0\kerning0
+T\uc0\u7841 o domain: 
+\f2 \
+\pard\pardeftab720\partightenfactor0
+\cf3 Install-ADDSForest -DomainName "mydomain.local" -InstallDNS\cf2 \
+\pard\tx220\tx720\pardeftab720\li720\fi-720\partightenfactor0
+\ls1\ilvl0
+\f3\b \cf2 \kerning1\expnd0\expndtw0 {\listtext	\uc0\u8226 	}\expnd0\expndtw0\kerning0
+-DomainName
+\f1\b0 : T\'ean domain m\uc0\u7899 i.\
+\ls1\ilvl0
+\f3\b \kerning1\expnd0\expndtw0 {\listtext	\uc0\u8226 	}\expnd0\expndtw0\kerning0
+-InstallDNS
+\f1\b0 : T\'f9y ch\uc0\u7885 n \u273 \u7875  c\'e0i \u273 \u7863 t v\'e0 c\u7845 u h\'ecnh DNS.\
+\pard\tx566\pardeftab720\partightenfactor0
+\cf2 \
+Sau \uc0\u273 \'f3 nh\u7853 p m\u7853 t kh\u7849 u Safamode r\u7891 i kh\u7903 i \u273 \u7897 ng l\u7841 i l\'e0 \u273 \'e3 th\'e0nh c\'f4ng\
+\
+\
+\pard\pardeftab720\sa319\partightenfactor0
+
+\f4\b \cf2 Th\'eam server v\'e0o domain c\'f3 s\uc0\u7861 n: \cf3 Install-ADDSDomainController -DomainName "mydomain.local"\
+\
+\cf2 Tr\'ean m\'e1y ServerBackup : FIT-SDC-0X c\uc0\u361 ng d\'f9ng l\u7879 nh t\u432 \u417 ng t\u7921 \
+\cf3 Install-ADDSDomainController -DomainName "mydomain.local"\
+\
+\cf4 Lab2 Core using PowerShell ISE\
+Sau khi \uc0\u273 \'e3 thay \u273 \u7893 i \u273 \u7883 a ch\u7881  IP , subnetmask , dns theo b\u7843 ng m\u7851 u b\u7857 ng c\'e1ch c\'e2u l\u7879 nh \u7903  Lab1. M\'ecnh \u273 i t\u7899 i b\u432 \u7899 c l\'ean Domain Controller cho Server\
+\
+Tr\'ean m\'e1y server ch\'ednh : FIT-DC-01\
+Tr\uc0\u432 \u7899 c ti\'ean, c\'e0i \u273 \u7863 t AD DS tr\'ean m\'e1y ch\u7911  m\'e0 b\u7841 n mu\u7889 n th\'eam v\'e0o domain hi\u7879 n c\'f3 b\u7857 ng l\u7879 nh:\
+Install-WindowsFeature -Name AD-Domain-Services -IncludeManagementTools\
+\
+T\uc0\u7841 o DomainName:\
+Install-ADDSForest -DomainName "labtdtu.com" -InstallDNS\
+\'95	-DomainName: T\'ean domain m\uc0\u7899 i.\
+\'95	-InstallDNS: T\'f9y ch\uc0\u7885 n \u273 \u7875  c\'e0i \u273 \u7863 t v\'e0 c\u7845 u h\'ecnh DNS.\
+\
+Sau \uc0\u273 \'f3 nh\u7853 p m\u7853 t kh\u7849 u Administator r\u7891 i kh\u7903 i \u273 \u7897 ng l\u7841 i l\'e0 \u273 \'e3 th\'e0nh c\'f4ng.\
+\
+\
+Tr\'ean m\'e1y ServerBackup : FIT-SDC-0X\
+M\'e1y n\'e0y d\'f9ng \uc0\u273 \u7875  back-up l\u7841 i to\'e0n b\u7897  nh\u7919 ng g\'ec tr\'ean server ch\'ednh, khi m\u7845 y kia s\u7853 p th\'ec c\'f3 c\'e1i \u273 \u7875  s\'e0i , hai m\'e1y ch\u7841 y song song nh\'e9\
+L\uc0\u7879 nh: Install-ADDSDomainController -DomainName "labtdtu.com"\
+\
+Tr\'ean 2 m\'e1y client\
+Hai m\'e1y n\'e0y ch\uc0\u7881  c\u7847 n d\'f9ng m\u7897 t l\u7879 nh duy nh\u7845 t sau \u273 \'f3 nh\u7853 p m\u7853 t kh\u7849 u Administrator tr\'ean m\'e1y server ch\'ednh l\'e0 c\'f3 th\u7875  join:\
+Add-Computer -DomainName "mydomain.local" -Credential "labtdtu.com\\Administrator"\cf3 \
+\
+\cf2 Kh\'e1nh Duy Lab 2 ch\uc0\u7895  M\'e1y Backup, x\'e0i l\u7879 nh n\'e0y m\u7899 i \u273 \'fang n\'e8: Install-ADDSDomainController -DomainName "labtdtu.com" -InstallDns:$true -Credential (Get-Credential "labtdtu.com\\administrator"). L\u7879 nh kia b\'e1o l\u7895 i thi\u7871 u Credential kh\'f4ng ch\u7841 y \u273 \u432 \u7907 c\
+\
+\cf3 \
+\
+\
+\
+\pard\pardeftab720\sa319\partightenfactor0
+
+\f0\b0\fs28 \cf0 \kerning1\expnd0\expndtw0 \
+\pard\tx566\tx1133\tx1700\tx2267\tx2834\tx3401\tx3968\tx4535\tx5102\tx5669\tx6236\tx6803\pardirnatural\partightenfactor0
+\cf0 \
+\
+\
+}
